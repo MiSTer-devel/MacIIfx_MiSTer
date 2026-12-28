@@ -1,0 +1,62 @@
+set_global_assignment -name SDC_FILE           MacIIfx.sdc
+set_global_assignment -name QIP_FILE           rtl/pll.qip
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/pkg/iifx_pkg.sv
+
+set_global_assignment -name SYSTEMVERILOG_FILE MacIIfx.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/iifx_machine.sv
+
+# MC68030 CPU + On-Die PMMU + I/D Caches
+set_global_assignment -name SOURCE_FILE        rtl/cpu/mc68030/rom/mc68030_decode.memh
+set_global_assignment -name SOURCE_FILE        rtl/cpu/mc68030/rom/mc68030_ucode.memh
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/cpu/mc68030/mc68030_pkg.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/cpu/mc68030/mc68030_ucode_rom.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/cpu/mc68030/mc68030_pipe_au.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/cpu/mc68030/mc68030_regfile.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/cpu/mc68030/mc68030_eu.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/cpu/mc68030/mc68030_pmmu.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/cpu/mc68030/mc68030_cache_biu.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/cpu/mc68030/mc68030_top.sv
+
+# MC68882 FPU
+set_global_assignment -name SOURCE_FILE        rtl/fpu/mc68882/rom/mc68882_ucode.memh
+set_global_assignment -name SOURCE_FILE        rtl/fpu/mc68882/rom/mc68882_ctrl.memh
+set_global_assignment -name SOURCE_FILE        rtl/fpu/mc68882/rom/mc68882_const.memh
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/fpu/mc68882/mc68882_pkg.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/fpu/mc68882/mc68882_reg_rom.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/fpu/mc68882/mc68882_apu.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/fpu/mc68882/mc68882_cir_biu.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/fpu/mc68882/mc68882_top.sv
+
+# Clocks, OSS & BIU30
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/bus/iifx_clocks.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/bus/iifx_oss.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/bus/iifx_biu30.sv
+
+# FMC, 32 KB L2 Cache, RPU, SDRAM & DDR3 Arbiter
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/mem/iifx_fmc.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/mem/iifx_rpu.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/mem/iifx_sdram.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/mem/iifx_ddram_arb.sv
+
+# Dual 65C02 IOPs & ADB
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/iop/cpu65c02_cmos.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/iop/iifx_iop_344s1021.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/iop/iifx_adb_devices.sv
+
+# VIA1, RTC/XPRAM, Z8530 SCC & ASC
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/io/via6522.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/io/z8530_scc.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/io/iifx_via1_rtc.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/io/iifx_scc_wrap.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/io/asc_344s0063.sv
+
+# SCSI DMA (344S0064-C) & Multi-Target SCSI Engine
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/scsi/scsi_dma_344s0064.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/scsi/scsi_targets.sv
+
+# SWIM & Dual FDHD SuperDrive Subsystem
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/floppy/iifx_floppy_subsys.sv
+
+# NuBus Slot $9 Macintosh Display Card 8-24 (JMFB)
+set_global_assignment -name SOURCE_FILE        rtl/nubus/rom/jmfb_824_declrom.memh
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/nubus/nubus_jmfb_824.sv

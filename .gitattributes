@@ -1,0 +1,32 @@
+*.sv          text eol=lf
+*.qsf         text eol=lf
+*.qpf         text eol=lf
+*.sdc         text eol=lf
+*.sh          text eol=lf
+*.py          text eol=lf
+*.tcl         text eol=lf
+*.uasm        text eol=lf
+*.memh        text eol=lf
+Makefile      text eol=lf
+*.mk          text eol=lf
+*.md          text eol=lf
+
+*.rbf         binary
+*.hda         binary
+*.vhd         text
+*.dsk         binary
+*.img         binary
+*.iso         binary
+*.toast       binary
+*.dc42        binary
+*.rom         binary
+*.nvr         binary
+*.tgz         binary
+*.gz          binary
+*.zip         binary
+*.pdf         binary
+*.png         binary
+*.jpg         binary
+
+*.bat         -text
+sys/**        -text
